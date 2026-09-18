@@ -45,6 +45,7 @@
                         <field name="key" />
                         <field name="url" widget="CopyClipboardChar" />
                         <field name="tool_ids" widget="many2many_tags" />
+                        <field name="allowed_model_ids" widget="many2many_tags" />
                     </group>
                     <notebook>
                         <page string="Keys">

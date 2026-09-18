@@ -45,6 +45,24 @@ by this module. An extension could be required.
 .. contents::
    :local:
 
+Configuration
+=============
+
+Every access key acts with the permissions of the Odoo user it is linked
+to. Create a dedicated user for each client and give it exactly the
+access rights the client needs; the module never grants more than that
+user already has.
+
+The tools that search and read arbitrary records only reach the models
+listed in **Allowed Models** on the MCP server. The list is empty by
+default, which disables those tools.
+
+A browser client sends an ``Origin`` header. Such requests are only
+accepted for the web base URL of the database and for the origins listed
+in the system parameter ``ai_oca_mcp.allowed_origins``, as a comma
+separated list. Clients that are not browsers, such as n8n, are not
+affected.
+
 Usage
 =====
 
@@ -74,9 +92,10 @@ context (``generic_model``, ``record``) cannot be used via MCP.
 Security
 --------
 
-Each client should have its own API key. Keys can be expired
-individually from the server form or from ``AI > MCP Server Log`` to
-audit all calls.
+Each client should have its own API key, linked to the Odoo user whose
+permissions the client should have. Keys can be expired individually
+from the server form, and every call is recorded in
+``AI > MCP Server Log``.
 
 Bug Tracker
 ===========

@@ -18,6 +18,8 @@ class McpServerKeyAdd(models.TransientModel):
 
     def generate_key(self):
         self.ensure_one()
+        if self.key:
+            return self.get_formview_action()
         self.key = secrets.token_urlsafe(32)
         self.key_id.hashed_key = self.key_id._hash_key(self.key)
         action = self.get_formview_action()

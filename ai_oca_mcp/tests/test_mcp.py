@@ -5,7 +5,7 @@ import json
 
 from freezegun import freeze_time
 
-from odoo.tests.common import HttpCase
+from odoo.tests.common import HttpCase, new_test_user
 from odoo.tools import mute_logger
 
 
@@ -13,6 +13,9 @@ class TestMcp(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.user = new_test_user(
+            cls.env, login="mcp_internal", groups="base.group_user"
+        )
         cls.server = cls.env["mcp.server"].create(
             {
                 "name": "Test Server",
@@ -26,6 +29,8 @@ class TestMcp(HttpCase):
         )
         wizard.generate_key()
         cls.security_key = wizard.key
+        cls.access_key = wizard.key_id
+        cls.access_key.user_id = cls.user
 
     @mute_logger("odoo.http")
     def test_no_authorization(self):
@@ -57,7 +62,7 @@ class TestMcp(HttpCase):
                 "Authorization": "Bearer wrong",
             },
         )
-        self.assertEqual(request.status_code, 200)
+        self.assertEqual(request.status_code, 401)
         response = json.loads(request.content.decode("utf-8"))
         self.assertIn("error", response)
 
@@ -214,7 +219,7 @@ class TestMcp(HttpCase):
                     "Authorization": f"Bearer {self.security_key}",
                 },
             )
-        self.assertEqual(request.status_code, 200)
+        self.assertEqual(request.status_code, 401)
         response = json.loads(request.content.decode("utf-8"))
         self.assertNotIn("result", response)
         self.assertIn("error", response)

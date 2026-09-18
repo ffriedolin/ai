@@ -3,7 +3,8 @@
 
 from uuid import uuid4
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class McpServer(models.Model):
@@ -23,6 +24,13 @@ class McpServer(models.Model):
     tool_ids = fields.Many2many(
         "ai.tool", string="Tools", domain=[("kind", "=", "generic")]
     )
+    allowed_model_ids = fields.Many2many(
+        "ir.model",
+        string="Allowed Models",
+        domain=[("transient", "=", False)],
+        help="Models exposed by the record search, read and field inspection tools. "
+        "An empty list disables these tools. Odoo access rights still apply.",
+    )
     url = fields.Char(
         compute="_compute_url",
         groups="base.group_system",
@@ -32,6 +40,15 @@ class McpServer(models.Model):
     _sql_constraints = [
         ("key_uniq", "unique(key)", "The key must be unique"),
     ]
+
+    @api.constrains("tool_ids")
+    def _check_tools(self):
+        for server in self:
+            if any(tool.kind != "generic" for tool in server.tool_ids):
+                raise ValidationError(_("MCP servers only support generic tools."))
+            names = server.tool_ids.mapped("name")
+            if len(names) != len(set(names)):
+                raise ValidationError(_("MCP tool names must be unique per server."))
 
     @api.depends("key")
     def _compute_url(self):

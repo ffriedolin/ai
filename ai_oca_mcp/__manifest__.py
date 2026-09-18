@@ -11,6 +11,7 @@
     "depends": [
         "ai_tool",
     ],
+    "external_dependencies": {"python": ["jsonschema"]},
     "data": [
         "views/mcp_server_log.xml",
         "security/ir.model.access.csv",
