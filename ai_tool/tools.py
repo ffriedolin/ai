@@ -9,6 +9,7 @@ def aitool(input_schema: dict, output_schema: dict, required_inputs: list = None
                 "type": "object",
                 "properties": input_schema,
                 "required": required_inputs or [],
+                "additionalProperties": False,
             },
             "output_schema": {
                 "type": "object",
