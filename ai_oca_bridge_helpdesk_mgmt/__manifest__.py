@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 {
+    "installable": False,
     "name": "Ai Oca Bridge Helpdesk Mgmt",
     "summary": """Integrate AI Bridge with Helpdesk Management""",
     "version": "16.0.1.0.0",

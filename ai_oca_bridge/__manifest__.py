@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 {
+    "installable": False,
     "name": "AI OCA Bridge",
     "summary": """Makes a basic configuration to be used as bridge with external AI systems""",
     "version": "16.0.3.0.1",

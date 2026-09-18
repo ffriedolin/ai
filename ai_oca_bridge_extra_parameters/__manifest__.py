@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 {
+    "installable": False,
     "name": "AI OCA Bridge Extra Parameters",
     "summary": """Adds extra parameters to the AI OCA Bridge payload.""",
     "version": "16.0.1.0.1",

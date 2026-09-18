@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 {
+    "installable": False,
     "name": "Ai Automation",
     "summary": """Integrate `ai_tools` with server actions to automate tasks using AI.""",
     "version": "16.0.1.0.1",

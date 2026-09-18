@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 {
+    "installable": False,
     "name": "AI OCA Bridge Field Service",
     "summary": """Integrate AI Bridge with Field Service""",
     "version": "16.0.2.0.0",

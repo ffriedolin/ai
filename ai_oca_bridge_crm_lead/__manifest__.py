@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 {
+    "installable": False,
     "name": "Ai Oca Bridge CRM Lead",
     "summary": """Adds CRM Lead triggers for AI Bridges""",
     "version": "16.0.2.0.0",
