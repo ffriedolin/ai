@@ -1,11 +1,20 @@
+# Copyright 2026 Dixmit
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
 import json
 import re
 
 from odoo import fields, http
-from odoo.http import request
+from odoo.http import Response, request
 
 
 class McpController(http.Controller):
+    def _json_response(self, data, status=200):
+        # Odoo 15 has no request.make_json_response().
+        return Response(
+            json.dumps(data), status=status, content_type="application/json"
+        )
+
     @http.route(
         "/mcp/<string:key>", type="http", auth="none", methods=["POST"], csrf=False
     )
@@ -15,7 +24,7 @@ class McpController(http.Controller):
         )
         payload = json.loads(request.httprequest.data.decode("utf-8"))
         if not match:
-            return request.make_json_response(
+            return self._json_response(
                 {
                     "jsonrpc": "2.0",
                     "id": payload.get("id"),
@@ -33,7 +42,7 @@ class McpController(http.Controller):
             request.env["mcp.server.key"].sudo().browse(server_id).expire_key()
             server_id = False
         if not server_id:
-            return request.make_json_response(
+            return self._json_response(
                 {
                     "jsonrpc": "2.0",
                     "id": payload.get("id"),
@@ -44,7 +53,7 @@ class McpController(http.Controller):
         server = server.with_user(server.user_id.id)
         method = payload.get("method")
         if method == "initialize":
-            return request.make_json_response(
+            return self._json_response(
                 {
                     "jsonrpc": "2.0",
                     "id": payload.get("id"),
@@ -57,12 +66,12 @@ class McpController(http.Controller):
             )
 
         if method == "tools/list":
-            return request.make_json_response(server._tools_list(payload))
+            return self._json_response(server._tools_list(payload))
 
         if method == "tools/call":
-            return request.make_json_response(server._tools_call(payload))
+            return self._json_response(server._tools_call(payload))
 
-        return request.make_json_response(
+        return self._json_response(
             {
                 "jsonrpc": "2.0",
                 "id": payload.get("id"),
