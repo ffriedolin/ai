@@ -57,6 +57,18 @@ class TestAiScope(TransactionCase):
         # The human cache was not changed by the AI call, in either order.
         self.assertIn(self.group_system.id, self._groups(self._ai_env(self.Scope)))
 
+    def test_menus_are_cached_by_the_groups_of_the_call(self):
+        scope = self._scope(mode="groups", group_ids=[(6, 0, self.group_user.ids)])
+        person = self.env(user=self.user)["ir.ui.menu"]
+        ai = self._ai_env(scope)["ir.ui.menu"]
+        self.env.registry.clear_cache()
+        of_person = person._visible_menu_ids()
+        of_ai = ai._visible_menu_ids()
+        self.assertLess(of_ai, of_person)
+        self.env.registry.clear_cache()
+        self.assertEqual(ai._visible_menu_ids(), of_ai)
+        self.assertEqual(person._visible_menu_ids(), of_person)
+
     def test_the_key_alone_does_nothing(self):
         scope = self._scope(mode="groups", group_ids=[(6, 0, self.group_user.ids)])
         env = self._ai_env(scope, marked=False)
